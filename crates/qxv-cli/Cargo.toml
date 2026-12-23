@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.87"
 license = "Apache-2.0"
-description = "QXV wallet CLI: create / address / sign (hybrid Ed25519+ML-DSA, encrypted keystore)"
+description = "QXV wallet CLI: create / address / sign / verify (hybrid Ed25519+ML-DSA)"
 
 [[bin]]
 name = "qxv"
@@ -14,3 +14,4 @@ path = "src/main.rs"
 qxv-pqc = { path = "../qxv-pqc" }
 qxv-keystore = { path = "../qxv-keystore" }
 clap = { version = "4", features = ["derive"] }
+serde_json = "1"
