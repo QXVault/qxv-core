@@ -1,17 +1,17 @@
-//! qxv — QXV wallet CLI (Stage 1): create / address / sign / verify.
+//! qxv — QXV wallet CLI (Stage 1): create / address / sign / verify / mnemonic.
 //!
 //! Password is read from the QXV_PASSWORD env var (secrets never in code/argv).
 
 use clap::{Parser, Subcommand};
 use qxv_keystore::{decrypt_seed, encrypt_seed};
 use qxv_pqc::{hybrid_verify, random_seed, vk_hash, HybridKeyPair, HybridSignature, TxPayload};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(
     name = "qxv",
     version,
-    about = "QXV wallet CLI: create / address / sign / verify"
+    about = "QXV wallet CLI: create / address / sign / verify / mnemonic"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -45,6 +45,13 @@ enum Command {
     },
     /// Verify a signed transaction envelope (no wallet/password needed)
     Verify { file: PathBuf },
+    /// Generate a new 24-word mnemonic
+    MnemonicGenerate,
+    /// Restore seed from 24-word mnemonic
+    MnemonicRestore {
+        /// 24 words separated by spaces
+        mnemonic: String,
+    },
 }
 
 fn password() -> Result<String, String> {
@@ -67,7 +74,7 @@ fn hex_decode(s: &str) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
-fn load_seed(file: &Path) -> Result<[u8; 32], String> {
+fn load_seed(file: &PathBuf) -> Result<[u8; 32], String> {
     let pw = password()?;
     let blob = std::fs::read(file).map_err(|e| format!("read {}: {e}", file.display()))?;
     decrypt_seed(&blob, &pw).map_err(|e| format!("decrypt: {e:?}"))
@@ -198,6 +205,30 @@ fn run(cli: Cli) -> Result<(), String> {
                 println!("INVALID");
             }
             Ok(())
+        }
+        Command::MnemonicGenerate => {
+            let seed = random_seed();
+            match qxv_bip39::seed_to_mnemonic_24(&seed) {
+                Ok(mnemonic) => {
+                    println!("⚠️  Запиши эти 24 слова в правильном порядке:");
+                    println!();
+                    println!("{}", mnemonic);
+                    println!();
+                    println!("Ключ (64 hex): {}", hex_encode(&seed));
+                    Ok(())
+                }
+                Err(e) => Err(e),
+            }
+        }
+        Command::MnemonicRestore { mnemonic } => {
+            match qxv_bip39::mnemonic_24_to_seed(&mnemonic) {
+                Ok(seed) => {
+                    println!("✅ Ключ восстановлен:");
+                    println!("{}", hex_encode(&seed));
+                    Ok(())
+                }
+                Err(e) => Err(e),
+            }
         }
     }
 }

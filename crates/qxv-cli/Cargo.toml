@@ -15,3 +15,5 @@ qxv-pqc = { path = "../qxv-pqc" }
 qxv-keystore = { path = "../qxv-keystore" }
 clap = { version = "4", features = ["derive"] }
 serde_json = "1"
+qxv-bip39 = { path = "../qxv-bip39" }
+hex = "0.4"
