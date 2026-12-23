@@ -1,0 +1,14 @@
+[package]
+name = "qxv-keystore"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "Apache-2.0"
+description = "QXV encrypted seed storage: Argon2id + XChaCha20Poly1305, AAD-bound KDF params"
+
+[dependencies]
+qxv-pqc = { path = "../qxv-pqc" }
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+getrandom = "0.4"
+zeroize = "1"
