@@ -1,0 +1,11 @@
+[package]
+name = "qxv-bip39"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "Apache-2.0"
+description = "BIP39 mnemonic encoding/decoding for QXV (12 or 24 words)"
+
+[dependencies]
+bip39 = "2"
+sha2 = "0.10"
