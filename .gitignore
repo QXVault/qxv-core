@@ -4,5 +4,6 @@
 *.pem
 *.key
 *.keystore
+*.qxv
 wallet.json
 credentials.json

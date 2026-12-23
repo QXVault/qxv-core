@@ -1,0 +1,16 @@
+[package]
+name = "qxv-cli"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "Apache-2.0"
+description = "QXV wallet CLI: create / address / sign (hybrid Ed25519+ML-DSA, encrypted keystore)"
+
+[[bin]]
+name = "qxv"
+path = "src/main.rs"
+
+[dependencies]
+qxv-pqc = { path = "../qxv-pqc" }
+qxv-keystore = { path = "../qxv-keystore" }
+clap = { version = "4", features = ["derive"] }
