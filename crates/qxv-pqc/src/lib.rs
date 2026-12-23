@@ -10,8 +10,8 @@
 
 use ed25519_dalek::Signer as EdSigner;
 use ml_dsa::{
-    EncodedVerifyingKey, Generate, KeyExport, KeyInit, Keypair, MlDsa65, Signature,
-    SignatureEncoding, Signer, SigningKey, Verifier, VerifyingKey,
+    EncodedVerifyingKey, KeyExport, KeyInit, Keypair, MlDsa65, Signature, SignatureEncoding,
+    Signer, SigningKey, Verifier, VerifyingKey,
 };
 use sha3::{Digest, Sha3_256};
 
