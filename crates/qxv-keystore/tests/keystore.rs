@@ -53,7 +53,7 @@ fn truncated_and_garbage_fail() {
         decrypt_seed(&file[..FILE_BYTES - 1], PW),
         Err(KeystoreError::Format)
     );
-    assert_eq!(decrypt_seed(b"short"), Err(KeystoreError::Format));
+    assert_eq!(decrypt_seed(b"short", PW), Err(KeystoreError::Format));
 }
 
 #[test]
